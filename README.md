@@ -1,15 +1,27 @@
-# Calorie Tracker
+# 🍎 Calorie Tracker REST API
 
-A specialized backend service for tracking daily nutrition and physical activities. The system automatically calculates your calorie balance using the formula: `Consumed - Burned = Net`.
+A specialized backend service for tracking daily nutrition and physical activities. The system automatically calculates your calorie balance and includes an **In-Memory Caching Layer** for high performance.
 
 ---
 
-## 🚀 Features
+## 🚀 Key Features
 
 * **Smart Activity Factory**: Uses the **Factory Method Pattern** to dynamically create Cardio or Strength activities.
-* **Automated Calculations**: Logic is handled within the `DailyLog` entity to ensure real-time calorie balance.
-* **RESTful Management**: Complete CRUD operations for meals and workouts.
-* **Data Consistency**: Relational mapping between daily logs, meals, and activities using Hibernate.
+* **Performance Optimization**: Implements a custom **In-Memory Cache** (Singleton) to reduce database load for frequently accessed data.
+* **Automated Calculations**: Real-time calorie balance logic (`Consumed - Burned = Net`).
+* **RESTful Management**: Complete CRUD operations with automatic cache invalidation on data updates.
+
+---
+
+## 🏗 Design Patterns
+
+The project demonstrates advanced object-oriented design by implementing multiple patterns:
+
+### 1. Factory Method Pattern
+Used in `ActivityFactory` to decouple the creation logic of `CardioActivity` and `StrengthActivity` from the main business logic.
+
+### 2. Singleton Pattern (Bonus Task)
+Used in `CalorieCache` to ensure only **one instance** of the cache exists throughout the application lifecycle. This class manages the storage and retrieval of frequently requested data.
 
 ---
 
@@ -18,27 +30,19 @@ A specialized backend service for tracking daily nutrition and physical activiti
 ### 🏃 Activity Tracker
 | Method | Endpoint | Params | Description |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/activity` | `type`, `name`, `burned` | Adds a workout (CARDIO/STRENGTH) |
-| `DELETE` | `/activity/{id}` | `id` | Removes a workout by ID |
+| `POST` | `/activity` | `type`, `name`, `burned` | Adds a workout (Invalidates Cache) |
+| `DELETE` | `/activity/{id}` | `id` | Removes a workout (Invalidates Cache) |
 
 ### 🥗 Meal Tracker
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `POST` | `/meal` | Register a new meal entry |
-| `DELETE` | `/meal/{id}` | Remove a meal entry by ID |
+| `DELETE` | `/meal/{id}` | Remove a meal entry |
 
 ### 📋 Statistics
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/all` | Get full history and current calorie balance |
-
----
-
-## 🏗 Design Patterns
-
-The project implements the **Factory Method Pattern** via `ActivityFactory`. This allows the application to remain decoupled from specific activity subclasses (`CardioActivity`, `StrengthActivity`).
-
-
+| `GET` | `/all` | Get full history (Served from **Cache** if available) |
 
 ---
 
@@ -59,6 +63,8 @@ The project implements the **Factory Method Pattern** via `ActivityFactory`. Thi
 
 ---
 
-## 💡 Example Usage (Postman)
+## 💡 Caching Logic (Bonus)
 
-**Request:** `POST http://localhost:8080/api/calories/today`
+The application uses a `ConcurrentHashMap` based cache to store the result of `getAllLogs()`.
+* **Read Operation**: Checks cache first. If empty, queries DB and updates cache.
+* **Write/Delete Operation**: Automatically clears the cache to ensure data consistency.

@@ -8,6 +8,5 @@ import java.util.Optional;
 
 @Repository
 public interface DailyLogRepository extends JpaRepository<DailyLog, Long> {
-    // Поиск лога по дате — это важно для нашего API
     Optional<DailyLog> findByDate(LocalDate date);
 }

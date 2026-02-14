@@ -11,12 +11,12 @@ public class ActivityFactory {
         if ("CARDIO".equalsIgnoreCase(type)) {
             CardioActivity ca = new CardioActivity();
             ca.setName(name);
-            ca.setBurnedCalories((int) (value * 60)); // Считаем тут
+            ca.setBurnedCalories((int) (value * 60));
             return ca;
         } else if ("STRENGTH".equalsIgnoreCase(type)) {
             StrengthActivity sa = new StrengthActivity();
             sa.setName(name);
-            sa.setBurnedCalories((int) (value * 7)); // Считаем тут
+            sa.setBurnedCalories((int) (value * 7));
             return sa;
         }
         throw new IllegalArgumentException("Unknown activity type");

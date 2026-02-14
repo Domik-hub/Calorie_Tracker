@@ -11,7 +11,7 @@ public class CalorieTrackerApplication {
     public static void main(String[] args) {
         SpringApplication.run(CalorieTrackerApplication.class, args);
 
-        System.out.println("   ПРИЛОЖЕНИЕ УСПЕШНО ЗАПУЩЕНО!          ");
+        System.out.println("   ПРИЛОЖЕНИЕ УСПЕШНО ЗАПУЩЕНО!  ");
 
     }
 }

@@ -31,7 +31,6 @@ public class MealBuilder {
         meal.setName(this.name);
         meal.setDailyLog(this.dailyLog);
         meal.setFoodItems(this.items);
-        // Устанавливаем обратную связь для Hibernate
         items.forEach(item -> item.setMeal(meal));
         return meal;
     }
